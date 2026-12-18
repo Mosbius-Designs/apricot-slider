@@ -1,0 +1,118 @@
+body {
+  margin: 0;
+  background: #f5ede4;
+  font-family: Arial, sans-serif;
+}
+
+main {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+}
+
+.slider {
+  width: min(89vw, 782px);
+  container-type: inline-size;
+  text-align: center;
+  font-size: clamp(12px, 2.63vw, 23px);
+  color: #896853;
+  text-shadow: 1px 2px 2px #fffaf5;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.rail {
+  --thumb: 15.35cqw;
+  --position: 40%;
+  --grip: linear-gradient(135deg, #fffaf1, #f7e9d7 49%, #e3c9b2);
+  --depth:
+    inset .4em .5em .5em #fffef9,
+    inset -.4em -.6em .8em #b48a6545,
+    inset -.8em -1em 1.8em #d0a98633,
+    .3em .6em .8em #603c2638,
+    1.3em 2.2em 3.2em #75432b47,
+    -.6em -.9em 1.7em #fffefa99;
+  position: relative;
+  display: block;
+  height: 6.6em;
+  margin: 6.6em 0 9.7em;
+  font-size: 1.28cqw;
+  border-radius: 4em;
+  background: linear-gradient(175deg, #e3d5c9, #fff9ee 83%);
+  box-shadow: -.6em -.8em 1.5em #fffdf6d9, .6em 1.2em 2.2em #94725d29;
+}
+
+.rail::before,
+.rail::after {
+  content: "";
+  position: absolute;
+  inset: 1.1em;
+  border-radius: inherit;
+}
+
+.rail::before {
+  background: linear-gradient(#d6c4b6, #ebdfd3);
+  box-shadow:
+    inset .4em .7em 1.2em #61432f55,
+    inset .1em .2em .4em #785c4733,
+    inset -.2em -.3em .5em #fffaf488;
+}
+
+/* Stop the fill at the thumb center, including at either endpoint. */
+.rail::after {
+  right: auto;
+  width: calc(var(--position) - 1.1em);
+  background: linear-gradient(100deg, #f7ae57, #ff9362 58%, #ef7053);
+  box-shadow: inset .2em .5em .9em #a644264f, inset 0 -.4em .7em #ffd79888;
+}
+
+.slider input {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  height: max(44px, var(--thumb));
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  font: inherit;
+  cursor: grab;
+}
+
+.slider input:active {
+  cursor: grabbing;
+}
+
+.slider input:focus-visible {
+  outline: 2px solid #954e2d;
+  outline-offset: 6px;
+  border-radius: 10em;
+}
+
+.slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  border-radius: 50%;
+  background: var(--grip);
+  box-shadow: var(--depth);
+}
+
+.slider input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  border-radius: 50%;
+  background: var(--grip);
+  box-shadow: var(--depth);
+}
+
+@media (forced-colors: active) {
+  .slider input,
+  .slider input::-webkit-slider-thumb {
+    appearance: auto;
+  }
+}
